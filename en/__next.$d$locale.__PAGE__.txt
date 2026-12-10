@@ -1,0 +1,53 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+9:"/_next/static/chunks/1y_bfoh615tr7.js"
+a:I[79520,["$9"],""]
+d:"/_next/static/chunks/316_tms37k0it.js"
+e:"/_next/static/chunks/2krgc3_e27jpp.js"
+f:I[69150,["$9","$d","$e"],"default"]
+10:I[97367,["$2"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$2"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$2"],"$16"]
+:HL["/_next/static/chunks/06mk_4anx5zsa.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap","style"]
+:HL["https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css","style",{"crossOrigin":"anonymous"}]
+6:X
+6:C
+7:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Lf",null,{"initialLocaleSlug":"en"}],[["$","script","script-0",{"src":"/_next/static/chunks/316_tms37k0it.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2krgc3_e27jpp.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$7"}}]]
+8:[["children",{"s":{"n":"locale","t":"d","k":"en","s":[]},"h":112,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06mk_4anx5zsa.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1y_bfoh615tr7.js","async":true}]],["$","html",null,{"lang":"en","dir":"ltr","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"href":"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap","rel":"stylesheet"}],["$","link",null,{"rel":"stylesheet","crossOrigin":"anonymous","href":"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"MediOnTime\",\"applicationCategory\":\"HealthApplication\",\"operatingSystem\":\"Web, Android\",\"inLanguage\":\"en\",\"url\":\"https://mediontime.github.io/en/\",\"description\":\"Free smart medication tracker & pill reminder synced across Web and Android. Zero central server: all schedules and intake logs stay private in your own Google Drive.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\"}}"}}]]}],["$","body",null,{"className":"light-theme","suppressHydrationWarning":true,"children":[["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}],["$","$La",null,{"src":"https://accounts.google.com/gsi/client","strategy":"afterInteractive"}]]}]]}]]}],"p":"$@b","v":null,"s":"$7"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#2563eb"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"MediOnTime — Smart Medication & Supplement Reminder Synced via Google Drive"}],["$","meta","1",{"name":"description","content":"Free smart medication tracker & pill reminder synced across Web and Android. Zero central server: all schedules and intake logs stay private in your own Google Drive."}],["$","meta","2",{"name":"application-name","content":"MediOnTime"}],["$","link","3",{"rel":"manifest","href":"/manifest.json"}],["$","meta","4",{"name":"keywords","content":"MediOnTime,medication reminder,pill tracker,약챙겨먹기,복약 관리,복약 알림,Google Drive medication log,服薬管理"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://mediontime.github.io/en/"}],["$","link","7",{"rel":"alternate","hrefLang":"en","href":"https://mediontime.github.io/en/"}],["$","link","8",{"rel":"alternate","hrefLang":"ko","href":"https://mediontime.github.io/ko/"}],["$","link","9",{"rel":"alternate","hrefLang":"ja","href":"https://mediontime.github.io/ja/"}],["$","link","10",{"rel":"alternate","hrefLang":"zh-Hans","href":"https://mediontime.github.io/zh-CN/"}],["$","link","11",{"rel":"alternate","hrefLang":"zh-Hant","href":"https://mediontime.github.io/zh-TW/"}],["$","link","12",{"rel":"alternate","hrefLang":"es","href":"https://mediontime.github.io/es/"}],["$","link","13",{"rel":"alternate","hrefLang":"fr","href":"https://mediontime.github.io/fr/"}],["$","link","14",{"rel":"alternate","hrefLang":"de","href":"https://mediontime.github.io/de/"}],["$","link","15",{"rel":"alternate","hrefLang":"pt","href":"https://mediontime.github.io/pt/"}],["$","link","16",{"rel":"alternate","hrefLang":"ru","href":"https://mediontime.github.io/ru/"}],["$","link","17",{"rel":"alternate","hrefLang":"it","href":"https://mediontime.github.io/it/"}],["$","link","18",{"rel":"alternate","hrefLang":"vi","href":"https://mediontime.github.io/vi/"}],["$","link","19",{"rel":"alternate","hrefLang":"th","href":"https://mediontime.github.io/th/"}],["$","link","20",{"rel":"alternate","hrefLang":"id","href":"https://mediontime.github.io/id/"}],["$","link","21",{"rel":"alternate","hrefLang":"ar","href":"https://mediontime.github.io/ar/"}],["$","link","22",{"rel":"alternate","hrefLang":"hi","href":"https://mediontime.github.io/hi/"}],["$","link","23",{"rel":"alternate","hrefLang":"tr","href":"https://mediontime.github.io/tr/"}],["$","link","24",{"rel":"alternate","hrefLang":"pl","href":"https://mediontime.github.io/pl/"}],["$","link","25",{"rel":"alternate","hrefLang":"nl","href":"https://mediontime.github.io/nl/"}],["$","link","26",{"rel":"alternate","hrefLang":"x-default","href":"https://mediontime.github.io/"}],["$","meta","27",{"name":"mobile-web-app-capable","content":"yes"}],"$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b"]}]}],null]}],null]}],"p":"$@2c","v":null,"s":"$7"}},"u":"$@2d","b":"M9vv6p3-SV5MsBli9R2VT"}
+2e:I[27201,["$2"],"IconMark"]
+12:null
+18:["$","meta","28",{"name":"apple-mobile-web-app-title","content":"약챙겨먹기"}]
+19:["$","meta","29",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}]
+1a:["$","meta","30",{"property":"og:title","content":"MediOnTime — Smart Medication & Supplement Reminder Synced via Google Drive"}]
+1b:["$","meta","31",{"property":"og:description","content":"Free smart medication tracker & pill reminder synced across Web and Android. Zero central server: all schedules and intake logs stay private in your own Google Drive."}]
+1c:["$","meta","32",{"property":"og:url","content":"https://mediontime.github.io/en/"}]
+1d:["$","meta","33",{"property":"og:site_name","content":"MediOnTime"}]
+1e:["$","meta","34",{"property":"og:locale","content":"en"}]
+1f:["$","meta","35",{"property":"og:image","content":"https://mediontime.github.io/icon-512.png"}]
+20:["$","meta","36",{"property":"og:image:width","content":"512"}]
+21:["$","meta","37",{"property":"og:image:height","content":"512"}]
+22:["$","meta","38",{"property":"og:image:alt","content":"MediOnTime App Icon"}]
+23:["$","meta","39",{"property":"og:type","content":"website"}]
+24:["$","meta","40",{"name":"twitter:card","content":"summary"}]
+25:["$","meta","41",{"name":"twitter:title","content":"MediOnTime — Smart Medication & Supplement Reminder Synced via Google Drive"}]
+26:["$","meta","42",{"name":"twitter:description","content":"Free smart medication tracker & pill reminder synced across Web and Android. Zero central server: all schedules and intake logs stay private in your own Google Drive."}]
+27:["$","meta","43",{"name":"twitter:image","content":"https://mediontime.github.io/icon-512.png"}]
+28:["$","link","44",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}]
+29:["$","link","45",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}]
+2a:["$","link","46",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180","type":"image/png"}]
+2b:["$","$L2e","47",{}]
+7:300
+2d:true
+7:C
+b:"$undefined"
+5:"$undefined"
+13:"$undefined"
+2c:"$undefined"
