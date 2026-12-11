@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -173,15 +173,15 @@
         <span class="brand-title">MediOnTime</span>
       </div>
       <div class="lang-switcher">
-        <button id="btnKo" class="lang-btn active" onclick="setLanguage('ko')">한국어</button>
-        <button id="btnEn" class="lang-btn" onclick="setLanguage('en')">English</button>
+        <button id="btnEn" class="lang-btn active" onclick="setLanguage('en')">English</button>
+        <button id="btnKo" class="lang-btn" onclick="setLanguage('ko')">한국어</button>
       </div>
     </div>
 
     <!-- ============================================================== -->
     <!-- KOREAN SECTION                                                 -->
     <!-- ============================================================== -->
-    <div id="sectionKo" class="lang-section active">
+    <div id="sectionKo" class="lang-section">
       <h1>MediOnTime 개인정보처리방침</h1>
       <div class="date-badge">최종 수정일: 2026년 8월 30일</div>
 
@@ -227,7 +227,7 @@
     <!-- ============================================================== -->
     <!-- ENGLISH SECTION                                                -->
     <!-- ============================================================== -->
-    <div id="sectionEn" class="lang-section">
+    <div id="sectionEn" class="lang-section active">
       <h1>MediOnTime Privacy Policy</h1>
       <div class="date-badge">Last Updated: August 30, 2026</div>
 
@@ -298,9 +298,11 @@
       }
     }
 
-    // Auto-detect browser language
-    const userLang = navigator.language || navigator.userLanguage || 'ko';
-    if (!userLang.startsWith('ko')) {
+    // Auto-detect browser language (Korean if ko*, otherwise English)
+    const userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    if (userLang.startsWith('ko')) {
+      setLanguage('ko');
+    } else {
       setLanguage('en');
     }
   </script>
