@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>MediOnTime - Terms of Service (서비스 이용약관)</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <style>
@@ -17,18 +18,21 @@
       --border: #e2e8f0;
       --radius: 14px;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.65;
       color: var(--text-muted);
       background: var(--bg);
-      padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(32px + env(safe-area-inset-bottom, 0px));
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(32px + env(safe-area-inset-bottom, 0px));
     }
+
     .container {
       max-width: 840px;
       margin: 0 auto;
@@ -38,6 +42,7 @@
       box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
       border: 1px solid var(--border);
     }
+
     .top-bar {
       position: relative;
       display: flex;
@@ -48,6 +53,7 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 20px;
     }
+
     .back-btn {
       position: absolute;
       left: 0;
@@ -65,6 +71,7 @@
       padding: 0;
       flex-shrink: 0;
     }
+
     .lang-switcher {
       position: absolute;
       right: 0;
@@ -74,52 +81,63 @@
       padding: 3px;
       gap: 4px;
     }
+
     .back-btn:hover {
       background: #f1f5f9;
       border-color: #cbd5e1;
     }
+
     .back-btn:active {
       transform: scale(0.95);
     }
+
     .brand-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
     }
+
     .logo {
       width: 42px;
       height: 42px;
       border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
     }
+
     .brand-title {
       font-size: 1.45rem;
       font-weight: 800;
       color: var(--text-main);
       letter-spacing: -0.02em;
     }
+
     .top-bar {
       position: relative;
     }
+
     @media (max-width: 560px) {
       .top-bar {
         flex-wrap: wrap;
         gap: 12px;
       }
+
       .back-btn {
         top: 2px;
       }
+
       .brand-wrap {
         width: 100%;
         order: 1;
         padding: 0 46px;
       }
+
       .lang-switcher {
         position: static;
         order: 2;
       }
     }
+
     .lang-btn {
       border: none;
       background: transparent;
@@ -131,11 +149,13 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+
     .lang-btn.active {
       background: #ffffff;
       color: var(--primary);
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
+
     .date-badge {
       display: inline-block;
       background: #e0f2fe;
@@ -146,12 +166,14 @@
       font-weight: 600;
       margin-bottom: 24px;
     }
+
     h1 {
       font-size: 1.7rem;
       font-weight: 800;
       color: var(--text-main);
       margin-bottom: 12px;
     }
+
     h2 {
       font-size: 1.2rem;
       font-weight: 750;
@@ -161,18 +183,22 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
     }
+
     p {
       margin-bottom: 12px;
       font-size: 0.95rem;
     }
+
     ul {
       padding-left: 22px;
       margin-bottom: 14px;
       font-size: 0.95rem;
     }
+
     li {
       margin-bottom: 6px;
     }
+
     .highlight-card {
       background: #fff7ed;
       border-left: 4px solid #f97316;
@@ -182,19 +208,24 @@
       font-size: 0.94rem;
       color: #9a3412;
     }
+
     .lang-section {
       display: none;
     }
+
     .lang-section.active {
       display: block;
     }
+
     a {
       color: var(--primary);
       text-decoration: none;
     }
+
     a:hover {
       text-decoration: underline;
     }
+
     .footer {
       margin-top: 40px;
       padding-top: 20px;
@@ -207,29 +238,35 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+
     .footer-links {
       display: flex;
       align-items: center;
       gap: 12px;
     }
+
     @media (max-width: 600px) {
       .container {
         padding: 24px 20px;
       }
+
       h1 {
         font-size: 1.4rem;
       }
+
       h2 {
         font-size: 1.1rem;
       }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <div class="top-bar">
       <button id="backBtn" type="button" class="back-btn" onclick="goBack()" aria-label="Back">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="19" y1="12" x2="5" y2="12"></line>
           <polyline points="12 19 5 12 12 5"></polyline>
         </svg>
@@ -252,24 +289,28 @@
       <div class="date-badge">시행일 / 최종 수정일: 2026년 12월 13일</div>
 
       <h2>제1조 (목적 및 서비스 성격)</h2>
-      <p>본 약관은 MediOnTime(이하 &quot;서비스&quot;)이 웹 및 모바일(Android / iOS) 환경에서 제공하는 복약 일정 관리 및 복용 기록 동기화 서비스의 이용 조건과 이용자·운영자 간의 권리·의무를 규정합니다.</p>
+      <p>본 약관은 MediOnTime(이하 &quot;서비스&quot;)이 웹 및 모바일(Android / iOS) 환경에서 제공하는 복약 일정 관리 및 복용 기록 동기화 서비스의 이용 조건과 이용자·운영자
+        간의 권리·의무를 규정합니다.</p>
 
       <div class="highlight-card">
         ⚠️ <strong>의료 행위 및 진단 대체 불가:</strong><br>
-        MediOnTime은 개인의 복약 일정 기록과 알림을 돕는 보조 도구이며, 의사·약사의 전문적인 진료, 진단, 처방, 복약 지도를 대체하지 않습니다. 복용량·복용 간격 등 건강과 관련된 모든 결정은 반드시 담당 의료진과 상의하십시오.
+        MediOnTime은 개인의 복약 일정 기록과 알림을 돕는 보조 도구이며, 의사·약사의 전문적인 진료, 진단, 처방, 복약 지도를 대체하지 않습니다. 복용량·복용 간격 등 건강과 관련된 모든 결정은
+        반드시 담당 의료진과 상의하십시오.
       </div>
 
       <h2>제2조 (이용 자격 및 만 14세 이상 확인)</h2>
       <ul>
         <li>본 서비스는 <strong>만 14세 이상</strong>의 이용자를 대상으로 제공됩니다. 만 14세 미만 아동은 본 서비스를 이용할 수 없습니다.</li>
-        <li>이용자는 Google OAuth 2.0 로그인 후 최초 1회 본 약관 및 <a href="./privacy.html">개인정보처리방침</a>에 동의함으로써 서비스를 정상 이용할 수 있습니다.</li>
+        <li>이용자는 Google OAuth 2.0 로그인 후 최초 1회 본 약관 및 <a href="./privacy.html">개인정보처리방침</a>에 동의함으로써 서비스를 정상 이용할 수 있습니다.
+        </li>
       </ul>
 
       <h2>제3조 (데이터 주권 및 Google API 제한된 사용)</h2>
       <ul>
         <li>서비스는 자체 중앙 데이터베이스에 사용자의 복약 기록·약품명을 저장하지 않습니다(Zero-Server 구조).</li>
         <li>모든 복약 데이터는 이용자 본인의 개인 Google Drive 비공개 앱 전용 폴더(<code>appDataFolder</code>)에 격리 저장됩니다.</li>
-        <li><code>drive.appdata</code> 범위로 접근한 데이터는 이용자 본인의 복약 관리·동기화 목적에만 사용되며, 광고·홍보·마케팅·타게팅·프로파일링·제3자 이전/판매 목적으로 절대 사용하지 않습니다.</li>
+        <li><code>drive.appdata</code> 범위로 접근한 데이터는 이용자 본인의 복약 관리·동기화 목적에만 사용되며, 광고·홍보·마케팅·타게팅·프로파일링·제3자 이전/판매 목적으로 절대
+          사용하지 않습니다.</li>
       </ul>
 
       <h2>제4조 (알림 및 서비스 변경·중단에 대한 면책)</h2>
@@ -283,7 +324,9 @@
       <ul>
         <li>이용자는 자신의 기기 및 Google 계정을 안전하게 관리할 책임이 있습니다.</li>
         <li>서비스를 악용하거나 시스템의 정상적인 운영을 방해하는 행위를 해서는 안 됩니다.</li>
-        <li>이용자는 언제든지 서비스 내 <strong>계정관리 → 계정 탈퇴</strong>를 통해 이용을 중단하고 로컬 캐시 및(선택 시) Google Drive <code>appDataFolder</code> 데이터를 즉시 삭제할 수 있습니다.</li>
+        <li>이용자는 언제든지 서비스 내 <strong>계정관리 → 계정 탈퇴</strong>를 통해 이용을 중단하고 로컬 캐시 및(선택 시) Google Drive
+          <code>appDataFolder</code> 데이터를 즉시 삭제할 수 있습니다.
+        </li>
       </ul>
 
       <h2>제6조 (약관의 변경 및 문의)</h2>
@@ -306,43 +349,57 @@
       <div class="date-badge">Effective / Last Updated: December 13, 2026</div>
 
       <h2>1. Purpose &amp; Nature of the Service</h2>
-      <p>These Terms of Service govern your access to and use of MediOnTime (&quot;the Service&quot;), a personal medication scheduling and intake tracking tool available on web and mobile (Android / iOS) platforms.</p>
+      <p>These Terms of Service govern your access to and use of MediOnTime (&quot;the Service&quot;), a personal
+        medication scheduling and intake tracking tool available on web and mobile (Android / iOS) platforms.</p>
 
       <div class="highlight-card">
         ⚠️ <strong>Not Medical Advice:</strong><br>
-        MediOnTime is a scheduling and record-keeping aid only. It does not provide medical advice, diagnosis, or treatment, and is not a substitute for consultation with a qualified physician or pharmacist. Always follow the instructions of your healthcare provider.
+        MediOnTime is a scheduling and record-keeping aid only. It does not provide medical advice, diagnosis, or
+        treatment, and is not a substitute for consultation with a qualified physician or pharmacist. Always follow the
+        instructions of your healthcare provider.
       </div>
 
       <h2>2. Eligibility (Age 14+)</h2>
       <ul>
-        <li>MediOnTime is intended strictly for users aged <strong>14 years and older</strong>. Children under 14 are not permitted to use the Service.</li>
-        <li>After signing in via Google OAuth 2.0, users must accept these Terms and the <a href="./privacy.html">Privacy Policy</a> on first login to continue using the Service.</li>
+        <li>MediOnTime is intended strictly for users aged <strong>14 years and older</strong>. Children under 14 are
+          not permitted to use the Service.</li>
+        <li>After signing in via Google OAuth 2.0, users must accept these Terms and the <a
+            href="./privacy.html">Privacy Policy</a> on first login to continue using the Service.</li>
       </ul>
 
       <h2>3. Data Ownership &amp; Google API Limited Use</h2>
       <ul>
-        <li>MediOnTime does not operate a central database for medication schedules or intake logs (Zero-Server architecture).</li>
-        <li>All medication data is stored exclusively inside <strong>your own private Google Drive application folder (<code>appDataFolder</code>)</strong>.</li>
-        <li>Data accessed via <code>drive.appdata</code> is used solely for your personal medication tracking and sync, and is strictly prohibited from being used for advertising, marketing, targeting, profiling, or third-party transfer/sale.</li>
+        <li>MediOnTime does not operate a central database for medication schedules or intake logs (Zero-Server
+          architecture).</li>
+        <li>All medication data is stored exclusively inside <strong>your own private Google Drive application folder
+            (<code>appDataFolder</code>)</strong>.</li>
+        <li>Data accessed via <code>drive.appdata</code> is used solely for your personal medication tracking and sync,
+          and is strictly prohibited from being used for advertising, marketing, targeting, profiling, or third-party
+          transfer/sale.</li>
       </ul>
 
       <h2>4. Notifications &amp; Disclaimer of Liability</h2>
       <ul>
-        <li>Medication reminders may be delayed or fail to arrive due to OS battery optimization, network outages, browser restrictions, Google Drive API errors, or revoked notification permissions.</li>
-        <li>MediOnTime cannot guarantee uninterrupted delivery of notifications and is not liable for missed doses or related damages except where required by applicable law.</li>
-        <li>We may modify, suspend, or discontinue parts of the Service for maintenance, security, or operational reasons, with prior notice for material changes.</li>
+        <li>Medication reminders may be delayed or fail to arrive due to OS battery optimization, network outages,
+          browser restrictions, Google Drive API errors, or revoked notification permissions.</li>
+        <li>MediOnTime cannot guarantee uninterrupted delivery of notifications and is not liable for missed doses or
+          related damages except where required by applicable law.</li>
+        <li>We may modify, suspend, or discontinue parts of the Service for maintenance, security, or operational
+          reasons, with prior notice for material changes.</li>
       </ul>
 
       <h2>5. User Responsibilities &amp; Account Deletion</h2>
       <ul>
         <li>You are responsible for safeguarding your device and Google account credentials.</li>
         <li>You agree not to misuse the Service or interfere with its normal operation.</li>
-        <li>You may stop using the Service at any time via <strong>Account Management → Delete Account</strong>, which clears your local cache and optionally deletes all data in your Google Drive <code>appDataFolder</code>.</li>
+        <li>You may stop using the Service at any time via <strong>Account Management → Delete Account</strong>, which
+          clears your local cache and optionally deletes all data in your Google Drive <code>appDataFolder</code>.</li>
       </ul>
 
       <h2>6. Changes to These Terms &amp; Contact</h2>
       <ul>
-        <li>Material updates to these Terms will be announced at least 7 days prior to taking effect (or 30 days in advance for changes that adversely affect user rights).</li>
+        <li>Material updates to these Terms will be announced at least 7 days prior to taking effect (or 30 days in
+          advance for changes that adversely affect user rights).</li>
         <li>For questions regarding these Terms, please contact us below:</li>
       </ul>
       <ul>
@@ -403,4 +460,5 @@
     }
   </script>
 </body>
+
 </html>
