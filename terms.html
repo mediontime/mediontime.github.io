@@ -27,7 +27,7 @@
       line-height: 1.65;
       color: var(--text-muted);
       background: var(--bg);
-      padding: 40px 16px;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(32px + env(safe-area-inset-bottom, 0px));
     }
     .container {
       max-width: 840px;
@@ -51,7 +51,29 @@
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+    }
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .back-btn:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .back-btn:active {
+      transform: scale(0.95);
     }
     .logo {
       width: 42px;
@@ -181,6 +203,12 @@
   <div class="container">
     <div class="top-bar">
       <div class="brand-wrap">
+        <button id="backBtn" type="button" class="back-btn" onclick="goBack()" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
         <img src="./favicon.svg" alt="MediOnTime Logo" class="logo" onerror="this.style.display='none'">
         <div class="brand-title">MediOnTime</div>
       </div>
@@ -309,23 +337,34 @@
   </div>
 
   <script>
+    function goBack() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = './';
+      }
+    }
+
     function setLanguage(lang) {
       const sectionKo = document.getElementById('sectionKo');
       const sectionEn = document.getElementById('sectionEn');
       const btnKo = document.getElementById('btnKo');
       const btnEn = document.getElementById('btnEn');
+      const backBtn = document.getElementById('backBtn');
 
       if (lang === 'en') {
         sectionKo.classList.remove('active');
         sectionEn.classList.add('active');
         btnKo.classList.remove('active');
         btnEn.classList.add('active');
+        if (backBtn) backBtn.setAttribute('aria-label', 'Back');
         document.documentElement.lang = 'en';
       } else {
         sectionEn.classList.remove('active');
         sectionKo.classList.add('active');
         btnEn.classList.remove('active');
         btnKo.classList.add('active');
+        if (backBtn) backBtn.setAttribute('aria-label', '뒤로가기');
         document.documentElement.lang = 'ko';
       }
     }
