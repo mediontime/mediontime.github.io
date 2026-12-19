@@ -75,11 +75,32 @@
     .lang-switcher {
       position: absolute;
       right: 0;
-      display: flex;
-      background: #f1f5f9;
-      border-radius: 8px;
-      padding: 3px;
-      gap: 4px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #f8fafc;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 32px 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .lang-select:hover,
+    .lang-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #ffffff;
     }
 
     .back-btn:hover {
@@ -276,8 +297,10 @@
         <div class="brand-title">MediOnTime</div>
       </div>
       <div class="lang-switcher">
-        <button id="btnEn" class="lang-btn active" onclick="setLanguage('en')">English</button>
-        <button id="btnKo" class="lang-btn" onclick="setLanguage('ko')">한국어</button>
+        <select id="langSelect" class="lang-select" aria-label="Language" onchange="setLanguage(this.value)">
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+        </select>
       </div>
     </div>
 
@@ -449,22 +472,19 @@
     function setLanguage(lang) {
       const sectionKo = document.getElementById('sectionKo');
       const sectionEn = document.getElementById('sectionEn');
-      const btnKo = document.getElementById('btnKo');
-      const btnEn = document.getElementById('btnEn');
+      const langSelect = document.getElementById('langSelect');
       const backBtn = document.getElementById('backBtn');
 
       if (lang === 'en') {
         sectionKo.classList.remove('active');
         sectionEn.classList.add('active');
-        btnKo.classList.remove('active');
-        btnEn.classList.add('active');
+        if (langSelect) langSelect.value = 'en';
         if (backBtn) backBtn.setAttribute('aria-label', 'Back');
         document.documentElement.lang = 'en';
       } else {
         sectionEn.classList.remove('active');
         sectionKo.classList.add('active');
-        btnEn.classList.remove('active');
-        btnKo.classList.add('active');
+        if (langSelect) langSelect.value = 'ko';
         if (backBtn) backBtn.setAttribute('aria-label', '뒤로가기');
         document.documentElement.lang = 'ko';
       }
