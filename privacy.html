@@ -26,17 +26,17 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.65;
       color: var(--text-muted);
-      background: var(--bg);
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(32px + env(safe-area-inset-bottom, 0px));
+      background: #ffffff;
+      padding: calc(6px + env(safe-area-inset-top, 0px)) 14px calc(40px + env(safe-area-inset-bottom, 0px));
     }
     .container {
-      max-width: 840px;
+      max-width: 900px;
       margin: 0 auto;
-      background: var(--card-bg);
-      padding: 40px 36px;
-      border-radius: var(--radius);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
-      border: 1px solid var(--border);
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      border: none;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -56,9 +56,9 @@
       justify-content: center;
       align-items: center;
       min-height: 44px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
+      padding: 4px 0 12px;
     }
     .back-btn {
       position: absolute;
@@ -106,8 +106,9 @@
       background-color: #ffffff;
     }
     .back-btn:hover {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
+      background: #f8fafc;
+      border-color: var(--primary);
+      color: var(--primary);
     }
     .back-btn:active {
       transform: scale(0.95);
