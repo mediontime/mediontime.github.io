@@ -282,6 +282,8 @@
       <ul>
         <li><strong>Google 계정 기본 프로필 정보 (이메일 주소, 이름, 프로필 사진):</strong> 사용자의 본인 식별 및 서비스 화면 내 프로필 표시에만 사용됩니다.</li>
         <li><strong>Google Drive 비공개 앱 데이터 폴더 (<code>drive.appdata</code> 권한):</strong> 사용자가 직접 등록한 약품명, 복약 시간표, 복약 체크 기록 파일(JSON)을 사용자 본인의 Google Drive 비공개 공간에 생성, 읽기, 업데이트하는 용도로만 사용됩니다.</li>
+        <li><strong>가족대표 관리 기능 이용 시 (선택):</strong> 연결 관계 메타데이터(구성원·가족대표 Google 이메일, 표시 이름, 연결 상태, 동기화 시각), 기기에서 256-bit 무작위 키로 종단간 암호화(AES-256-GCM)된 임시 동기화 패킷(상대 기기 저장 완료 즉시 서버에서 파기), 모바일 앱 원격 푸시 알림 발송용 기기 토큰(FCM 토큰).</li>
+        <li><strong>유료 구독·인앱 결제 이용 시 (선택):</strong> Apple App Store / Google Play 및 RevenueCat을 통한 구독·구매 권한 상태 확인 정보(카드 번호 등 결제 수단 정보는 각 앱 스토어가 직접 처리하며 당사는 수집하지 않습니다).</li>
         <li><strong>광고·홍보성 이메일 수신 동의 기록(해당 기능 제공 및 이용자 별도 동의 시):</strong> 수신 동의 여부 및 동의/철회 시각.</li>
       </ul>
 
@@ -302,7 +304,9 @@
       <h2>4. 보유·이용 기간 및 파기 절차</h2>
       <p>이용자의 개인정보 및 복약 데이터는 <strong>회원 탈퇴 시 또는 Google 계정 권한 철회 시까지</strong> 보유·이용하며, 탈퇴 시 지체 없이 파기합니다.</p>
       <ul>
-        <li><strong>앱 내 계정 탈퇴:</strong> 서비스 내 <strong>계정관리 → 계정 탈퇴</strong>를 실행하면 기기 및 브라우저에 저장된 로그인 세션과 로컬 데이터가 즉시 초기화되며, 함께 선택 시 <strong>Google Drive <code>appDataFolder</code> 내 백업 데이터도 영구 삭제</strong>됩니다.</li>
+        <li><strong>가족 공유 릴레이 암호문 즉시 파기:</strong> 가족대표 관리 기능에서 전달되는 암호화 패킷은 상대 기기가 수신하여 본인 <code>appDataFolder</code>에 저장 완료하는 즉시 서버에서 자동 삭제되며, 1회성 페어링 자료(<code>wrappedKeyEnc</code>, <code>salt</code>)도 가족대표 수락 즉시 영구 삭제됩니다.</li>
+        <li><strong>가족 연결 해제:</strong> 구성원 또는 가족대표가 연결을 해제하면 Firestore의 해당 연결 문서가 즉시 삭제됩니다.</li>
+        <li><strong>앱 내 계정 탈퇴:</strong> 서비스 내 <strong>계정관리 → 계정 탈퇴</strong>를 실행하면 기기 및 브라우저에 저장된 로그인 세션·로컬 데이터, Firestore 가족 연결 문서 및 FCM 푸시 토큰이 즉시 삭제되며, 함께 선택 시 <strong>Google Drive <code>appDataFolder</code> 내 백업 데이터도 영구 삭제</strong>됩니다.</li>
         <li><strong>Google 계정 권한 철회:</strong> 이용자는 언제든지 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google 계정 관리 &gt; 보안 &gt; 타사 앱 연결</a>에서 MediOnTime 액세스 권한을 즉시 취소할 수 있습니다.</li>
       </ul>
 
@@ -310,9 +314,11 @@
       <p>MediOnTime은 <strong>사용자의 개인정보나 복약 기록을 제3자에게 판매, 임대, 공유하거나 무단 제공하지 않습니다.</strong> 다만 서비스 제공을 위해 필수 범위 내에서 아래 외부 인프라·API를 이용합니다.</p>
       <ul>
         <li><strong>Google (OAuth 2.0 / Google Drive API, 미국 등):</strong> 계정 인증 및 이용자 개인 <code>appDataFolder</code> 데이터 저장·동기화</li>
-        <li><strong>Google Firebase (Cloud Firestore · Cloud Functions · FCM, 대한민국 서울 리전 <code>asia-northeast3</code>):</strong> 가족대표 관리 기능 이용 시 종단간 암호화(E2EE) 임시 동기화 릴레이(전달 즉시 파기) 및 푸시 알림 발송용 기기 토큰 관리</li>
+        <li><strong>Google Firebase (Cloud Firestore · Cloud Functions · FCM, 대한민국 서울 리전 <code>asia-northeast3</code> 등):</strong> 가족대표 관리 기능 이용 시 종단간 암호화(E2EE) 임시 동기화 릴레이(전달 즉시 파기) 및 푸시 알림 발송용 기기 토큰 관리</li>
+        <li><strong>RevenueCat, Inc. (미국 등):</strong> 인앱 결제(Apple App Store / Google Play) 영수증 검증 및 Pro 구독 권한 관리</li>
         <li><strong>GitHub (GitHub Pages, 미국 등):</strong> 정적 웹 프론트엔드 호스팅</li>
       </ul>
+      <p>국외 이전이 수반되는 인프라(Google, RevenueCat, GitHub)는 각 사업자의 표준계약조항(SCCs) 및 국제 보안 인증 기준에 따라 보호됩니다.</p>
 
       <h2>6. Google API 서비스 사용자 데이터 정책 준수 (제한된 사용)</h2>
       <p>MediOnTime의 Google API 사용 및 Google 계정 정보 활용은 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API 서비스 사용자 데이터 정책</a>(제한된 사용 요구사항 포함)을 엄격히 준수합니다.</p>
@@ -320,8 +326,9 @@
 
       <h2>7. 개인정보의 안전성 확보조치</h2>
       <ul>
-        <li><strong>데이터 격리:</strong> 자체 중앙 DB 없이 이용자 본인의 Google Drive 비공개 앱 전용 폴더(<code>appDataFolder</code>)에 격리 보관합니다.</li>
-        <li><strong>전송 보안:</strong> 모든 데이터 송수신은 사용자의 기기와 Google API 서버 간 HTTPS 암호화 통신으로 직접 수행됩니다.</li>
+        <li><strong>데이터 격리:</strong> 일반 사용자의 모든 복약 기록은 중앙 DB 없이 이용자 본인의 Google Drive 비공개 앱 전용 폴더(<code>appDataFolder</code>)에 격리 보관합니다.</li>
+        <li><strong>종단간 암호화(E2EE) 및 즉시 파기:</strong> 가족대표 공유 데이터는 기기에서 생성한 256-bit 무작위 키(DEK)와 AES-256-GCM으로 암호화되며, 6자리 승인 코드는 1회성 키 래핑 후 수락 즉시 파기되고 릴레이 암호문도 전달 완료 즉시 서버에서 자동 삭제됩니다.</li>
+        <li><strong>접근 통제 및 전송 보안:</strong> 모든 통신은 HTTPS/TLS로 암호화되며, Firestore 보안 규칙을 통해 인증된 당사자(구성원·가족대표 본인 이메일) 외 접근을 원천 차단합니다.</li>
         <li><strong>세션 및 캐시 보호:</strong> 웹 브라우저는 유휴 세션 만료 정책을 적용하며, 로그아웃·계정 탈퇴 시 브라우저 로컬 캐시 및 토큰을 즉시 삭제·폐기합니다.</li>
       </ul>
 
@@ -345,7 +352,7 @@
 
       <h2>10. 만 14세 미만 아동, 광고성 정보 수신 동의 확인 및 방침 변경</h2>
       <ul>
-        <li><strong>만 14세 미만 가입·이용 제한:</strong> 본 서비스는 만 14세 이상 이용자를 대상으로 하며, 법정대리인 동의 절차가 필요한 만 14세 미만 아동의 이용 및 개인정보 수집을 허용하지 않습니다.</li>
+        <li><strong>만 14세 미만(및 지역별 최소 연령) 가입·이용 제한:</strong> 본 서비스는 대한민국 기준 만 14세 이상(EU/EEA 등 지역 법령상 만 16세 기준 적용 지역은 해당 연령 이상) 이용자를 대상으로 하며, 기준 연령 미만 아동의 이용 및 개인정보 수집을 허용하지 않습니다.</li>
         <li><strong>광고·홍보성 정보 미발송 안내:</strong> 현재 본 서비스는 광고·홍보성 이메일을 발송하지 않습니다. 향후 도입하는 경우에도 별도의 사전 수신 동의(Opt-in)를 받은 이용자에 한해 발송하며, 「정보통신망법」 제50조제8항에 따라 매 2년마다 수신 동의 사실 및 철회(수신거부) 방법을 안내합니다. 이 경우에도 <code>drive.appdata</code> 내 복약 데이터는 광고·타게팅 목적으로 일체 사용하지 않습니다.</li>
         <li><strong>방침 변경 고지:</strong> 본 방침이 변경되는 경우 시행일 최소 7일 전(이용자에게 불리하거나 중대한 변경은 30일 전) 서비스 공지 또는 이메일을 통해 사전 안내합니다.</li>
       </ul>
@@ -366,6 +373,8 @@
       <ul>
         <li><strong>Google Profile Information (Email, Name, Profile Picture):</strong> Used solely to identify your account and display your profile inside the application.</li>
         <li><strong>Google Drive App Data Folder (<code>https://www.googleapis.com/auth/drive.appdata</code>):</strong> Used exclusively to create, read, and update your personal medication schedules and intake logs stored inside your private Google Drive application folder.</li>
+        <li><strong>Optional Family Manager Sync Data:</strong> Connection metadata (member and manager Google emails, display names, connection status, sync timestamps), end-to-end encrypted (AES-256-GCM with a random 256-bit key) temporary relay payloads that are purged immediately after delivery, and mobile push notification tokens (FCM tokens).</li>
+        <li><strong>Optional In-App Purchase Entitlements:</strong> Subscription/purchase entitlement status verified via Apple App Store, Google Play, and RevenueCat (we never collect or store payment card details).</li>
         <li><strong>Promotional Email Consent Records (where applicable and separately opted in):</strong> Opt-in status and consent/withdrawal timestamps.</li>
       </ul>
 
@@ -386,7 +395,9 @@
       <h2>4. Retention &amp; Data Deletion</h2>
       <p>Your data is retained until you withdraw/delete your account or revoke Google account permissions.</p>
       <ul>
-        <li><strong>In-App Account Deletion:</strong> Using <strong>Account Management → Delete Account</strong> immediately clears your local session and browser-stored data. When the Google Drive deletion option is checked, all backup files stored in your Google Drive <code>appDataFolder</code> are also permanently deleted.</li>
+        <li><strong>Immediate Purge of Family E2EE Relay Payloads:</strong> Encrypted family sync payloads are automatically deleted from our relay server the moment the receiving device persists them to its own <code>appDataFolder</code>. One-time pairing material (<code>wrappedKeyEnc</code>, <code>salt</code>) is permanently deleted upon manager acceptance.</li>
+        <li><strong>Family Disconnection:</strong> Disconnecting a Family Manager or removing a member immediately deletes the corresponding Firestore connection document.</li>
+        <li><strong>In-App Account Deletion:</strong> Using <strong>Account Management → Delete Account</strong> immediately clears your local session, deletes active family relay documents and FCM push tokens, and—when checked—permanently deletes all backup files stored in your Google Drive <code>appDataFolder</code>.</li>
         <li><strong>Google Permission Revocation:</strong> You can revoke MediOnTime's access at any time via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Security &gt; Third-party apps with account access</a>.</li>
       </ul>
 
@@ -394,9 +405,11 @@
       <p><strong>We do not sell, rent, trade, or transfer your personal data or medication history to any third parties.</strong> We use only the following infrastructure services strictly necessary to operate the Service:</p>
       <ul>
         <li><strong>Google (OAuth 2.0 / Google Drive API, US etc.):</strong> Authentication and storing data in your private <code>appDataFolder</code>.</li>
-        <li><strong>Google Firebase (Cloud Firestore · Cloud Functions · FCM, Seoul region <code>asia-northeast3</code>):</strong> End-to-end encrypted (E2EE) temporary sync relay (purged upon delivery) and push notification tokens for Family Manager users.</li>
+        <li><strong>Google Firebase (Cloud Firestore · Cloud Functions · FCM, Seoul region <code>asia-northeast3</code> &amp; global push infrastructure):</strong> End-to-end encrypted (E2EE) temporary sync relay (purged upon delivery) and push notification tokens for Family Manager users.</li>
+        <li><strong>RevenueCat, Inc. (US etc.):</strong> In-app purchase receipt verification and Pro entitlement management.</li>
         <li><strong>GitHub (GitHub Pages, US etc.):</strong> Static frontend web hosting.</li>
       </ul>
+      <p>International data transfers to these infrastructure providers are safeguarded under Standard Contractual Clauses (SCCs) and applicable international privacy frameworks.</p>
 
       <h2>6. Google API Services User Data Policy Compliance (Limited Use)</h2>
       <p>MediOnTime's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
@@ -404,13 +417,18 @@
 
       <h2>7. Security Measures</h2>
       <ul>
-        <li><strong>Isolation:</strong> No central backend database; all medication records stay isolated in your own Google Drive <code>appDataFolder</code>.</li>
-        <li><strong>Transport Security:</strong> All network communication occurs directly between your device and Google's official API servers over HTTPS.</li>
+        <li><strong>Isolation:</strong> Individual users have zero central backend database storage; all medication records stay isolated in your own Google Drive <code>appDataFolder</code>.</li>
+        <li><strong>End-to-End Encryption &amp; Zero-Retention Relay:</strong> Family sync payloads are encrypted on-device with a random 256-bit key (AES-256-GCM). One-time 6-digit pairing material is deleted upon acceptance, and relay ciphertexts are purged immediately after delivery.</li>
+        <li><strong>Access Control &amp; Transport Security:</strong> All network communication is protected over HTTPS/TLS, and Firestore Security Rules strictly enforce authenticated participant-only access.</li>
         <li><strong>Session Hygiene:</strong> Web sessions use idle timeouts, and tokens/local caches are wiped immediately on logout or account deletion.</li>
       </ul>
 
-      <h2>8. Your Rights &amp; How to Exercise Them</h2>
+      <h2>8. Your Rights &amp; Regional Privacy Disclosures (GDPR / CCPA)</h2>
       <p>You may access, update, export, delete, or withdraw consent for your data at any time through the Service (Medication Management, History, Account Management) or by contacting us via email below.</p>
+      <ul>
+        <li><strong>EEA / UK Users (GDPR):</strong> We process minimal account/relay metadata based on contract performance (Art. 6(1)(b)) and optional family sync based on your explicit consent (Art. 6(1)(a) &amp; Art. 9(2)(a)). You have the right to access, rectify, erase, port your data, withdraw consent at any time, and lodge a complaint with your local supervisory authority.</li>
+        <li><strong>California Users (CCPA / CPRA):</strong> MediOnTime does <strong>not</strong> "sell" or "share" your personal information for cross-context behavioral advertising, and we do not discriminate against users who exercise their privacy rights.</li>
+      </ul>
 
       <h2>9. Privacy Officer &amp; Contact Information</h2>
       <ul>
@@ -428,7 +446,7 @@
 
       <h2>10. Children's Privacy, Marketing Re-confirmation &amp; Policy Changes</h2>
       <ul>
-        <li><strong>Age Requirement (14+):</strong> MediOnTime is intended for users aged 14 and older. We do not knowingly collect personal information from children under 14.</li>
+        <li><strong>Age Requirement (14+ / 16+ in EEA):</strong> MediOnTime is intended for users aged 14 and older (or 16 and older where required by local law such as the EEA). We do not knowingly collect personal information from children below the applicable minimum age.</li>
         <li><strong>Promotional Emails &amp; 2-Year Re-confirmation:</strong> MediOnTime currently does not send promotional or marketing emails. If introduced in the future, they will be sent only to users who provide separate prior opt-in consent, with a reminder of consent status and opt-out method every 2 years in compliance with Korean law (Network Act Art. 50(8)). Medication data inside <code>drive.appdata</code> is never used for advertising or targeting.</li>
         <li><strong>Policy Changes:</strong> Material updates to this Privacy Policy will be announced at least 7 days before taking effect (or 30 days in advance for changes that negatively affect user rights).</li>
       </ul>
