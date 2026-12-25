@@ -27,7 +27,10 @@
       line-height: 1.65;
       color: var(--text-muted);
       background: #ffffff;
-      padding: calc(6px + env(safe-area-inset-top, 0px)) 10px calc(40px + env(safe-area-inset-bottom, 0px));
+      padding: calc(6px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));
+    }
+    body.app-mode {
+      padding: calc(4px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px));
     }
     .container {
       max-width: 900px;
@@ -467,6 +470,15 @@
         if (backBtn) backBtn.setAttribute('aria-label', '뒤로가기');
         document.documentElement.lang = 'ko';
       }
+    }
+
+    if (
+      window.Capacitor?.isNativePlatform?.() ||
+      window.AndroidMediOnTime !== undefined ||
+      (navigator.userAgent || '').includes('MediOnTimeApp') ||
+      new URLSearchParams(window.location.search).get('app') === 'true'
+    ) {
+      document.body.classList.add('app-mode');
     }
 
     // Auto-detect browser language (Korean if ko*, otherwise English)
