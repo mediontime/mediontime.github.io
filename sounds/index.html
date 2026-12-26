@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MediTime 복약 알람 사운드 후보 5선</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MediOnTime 복약 알림음 컬렉션 (5선)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
       --text-main: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
-      --shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.06);
+      --shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
     }
     * {
       box-sizing: border-box;
@@ -27,7 +27,7 @@
     body {
       background: var(--bg);
       color: var(--text-main);
-      padding: 40px 20px;
+      padding: 40px 16px calc(40px + env(safe-area-inset-bottom, 0px));
       display: flex;
       justify-content: center;
       min-height: 100vh;
@@ -38,43 +38,43 @@
     }
     .header {
       text-align: center;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
     .header h1 {
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--text-main);
       margin-bottom: 8px;
+      letter-spacing: -0.02em;
     }
     .header p {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.5;
+      font-size: 0.92rem;
+      line-height: 1.55;
     }
     .sound-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
     .sound-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       gap: 16px;
-      transition: all 0.2s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .sound-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.12);
+      border-color: #93c5fd;
+      box-shadow: 0 6px 20px -4px rgba(37, 99, 235, 0.12);
     }
     .sound-number {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       background: #eff6ff;
       color: var(--primary);
       border-radius: 12px;
@@ -82,36 +82,64 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       flex-shrink: 0;
     }
     .sound-info {
       flex: 1;
+      min-width: 0;
+    }
+    .sound-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: nowrap;
     }
     .sound-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sound-id-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .sound-desc {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.45;
     }
-    .sound-duration {
+    .sound-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      flex-wrap: nowrap;
+    }
+    .sound-chip {
       display: inline-block;
-      margin-top: 6px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
       background: #f1f5f9;
       color: #475569;
       padding: 2px 8px;
       border-radius: 6px;
+      white-space: nowrap;
     }
     .play-btn {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       background: var(--primary);
       color: #ffffff;
       border: none;
@@ -120,17 +148,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
       flex-shrink: 0;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      touch-action: manipulation;
     }
     .play-btn:hover {
       background: var(--primary-hover);
-      transform: scale(1.06);
-    }
-    .play-btn:active {
-      transform: scale(0.96);
     }
     .play-btn.playing {
       background: #ef4444;
@@ -138,116 +162,156 @@
     }
     .footer-note {
       text-align: center;
-      margin-top: 32px;
-      padding: 16px;
+      margin-top: 28px;
+      padding: 15px 16px;
       background: #f1f5f9;
       border-radius: 12px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>🔔 MediTime 복약 알람 사운드 후보</h1>
-      <p>1~2초 길이의 깔끔하고 기분 좋은 알림음 5가지입니다.<br>각 항목의 재생 버튼을 눌러 들어보시고 마음에 드는 번호를 선택해 주세요!</p>
+      <h1>MediOnTime 복약 알림음 컬렉션</h1>
+      <p>일상 어디서나 놀라지 않고 선명하게 들리는 어쿠스틱 알림음 5선입니다.<br>동일한 음압(Peak 0.850 · RMS 0.163)으로 정밀 밸런싱되었습니다.</p>
     </div>
 
     <div class="sound-list">
-      <!-- Sound 1 -->
+      <!-- Sound 1: Marimba -->
       <div class="sound-card">
         <div class="sound-number">1</div>
         <div class="sound-info">
-          <div class="sound-title">따뜻한 마림바 챠임 (Warm Marimba)</div>
-          <div class="sound-desc">C5 ➔ E5 ➔ G5 3단계 화음의 부드럽고 친근한 목관 챠임 벨소리</div>
-          <span class="sound-duration">1.5초</span>
+          <div class="sound-title-row">
+            <span class="sound-title">마림바 (Marimba)</span>
+            <span class="sound-id-badge">marimba</span>
+          </div>
+          <div class="sound-desc">따뜻한 로즈우드 건반의 C장조 3화음(C5–E5–G5) 대표 기본 알림음</div>
+          <div class="sound-meta">
+            <span class="sound-chip">1.50초</span>
+            <span class="sound-chip">523–1568 Hz</span>
+          </div>
         </div>
-        <button class="play-btn" onclick="playSound('./sound1_marimba_warm.wav', this)">▶</button>
+        <button type="button" class="play-btn" aria-label="마림바 미리듣기" onclick="playSound('./sound1_marimba_warm.wav', this)"></button>
       </div>
 
-      <!-- Sound 2 -->
+      <!-- Sound 2: Celesta -->
       <div class="sound-card">
         <div class="sound-number">2</div>
         <div class="sound-info">
-          <div class="sound-title">맑은 크리스탈 드롭 (Crystal Drop)</div>
-          <div class="sound-desc">맑고 청량한 크리스탈 물방울 화음 딩동 소리 (높은 명료도)</div>
-          <span class="sound-duration">1.2초</span>
+          <div class="sound-title-row">
+            <span class="sound-title">첼레스타 (Celesta)</span>
+            <span class="sound-id-badge">celesta</span>
+          </div>
+          <div class="sound-desc">펠트 해머 스틸 플레이트와 목재 공명통의 투명한 5도 적층(E5–B5–F#6) 차임</div>
+          <div class="sound-meta">
+            <span class="sound-chip">1.45초</span>
+            <span class="sound-chip">659–2960 Hz</span>
+          </div>
         </div>
-        <button class="play-btn" onclick="playSound('./sound2_crystal_drop.wav', this)">▶</button>
+        <button type="button" class="play-btn" aria-label="첼레스타 미리듣기" onclick="playSound('./sound2_celesta.wav', this)"></button>
       </div>
 
-      <!-- Sound 3 -->
+      <!-- Sound 3: Harp -->
       <div class="sound-card">
         <div class="sound-number">3</div>
         <div class="sound-info">
-          <div class="sound-title">모던 메디컬 2단 핑 (Medical Ping)</div>
-          <div class="sound-desc">병원/디지털 기기 스타일의 정갈하고 확실한 2단 핑 알림음</div>
-          <span class="sound-duration">1.4초</span>
+          <div class="sound-title-row">
+            <span class="sound-title">하프 (Harp)</span>
+            <span class="sound-id-badge">harp</span>
+          </div>
+          <div class="sound-desc">조용한 사무실·공공장소에서도 품격 있게 울리는 콘서트 하프 4단 아르페지오(Gadd9)</div>
+          <div class="sound-meta">
+            <span class="sound-chip">1.70초</span>
+            <span class="sound-chip">392–1760 Hz</span>
+          </div>
         </div>
-        <button class="play-btn" onclick="playSound('./sound3_medical_ping.wav', this)">▶</button>
+        <button type="button" class="play-btn" aria-label="하프 미리듣기" onclick="playSound('./sound3_harp.wav', this)"></button>
       </div>
 
-      <!-- Sound 4 -->
+      <!-- Sound 4: Kalimba -->
       <div class="sound-card">
         <div class="sound-number">4</div>
         <div class="sound-info">
-          <div class="sound-title">우아한 하프 아르페지오 (Gentle Harp)</div>
-          <div class="sound-desc">도-솔-도-미 4단계로 가볍게 올라가는 우아하고 안정적인 선율</div>
-          <span class="sound-duration">1.8초</span>
+          <div class="sound-title-row">
+            <span class="sound-title">칼림바 (Kalimba)</span>
+            <span class="sound-id-badge">kalimba</span>
+          </div>
+          <div class="sound-desc">마호가니 울림통과 스틸 타인의 경쾌하고 포근한 엄지 교차 선율(D5–A5–F#5–D6)</div>
+          <div class="sound-meta">
+            <span class="sound-chip">1.55초</span>
+            <span class="sound-chip">587–2349 Hz</span>
+          </div>
         </div>
-        <button class="play-btn" onclick="playSound('./sound4_harp_arpeggio.wav', this)">▶</button>
+        <button type="button" class="play-btn" aria-label="칼림바 미리듣기" onclick="playSound('./sound4_kalimba.wav', this)"></button>
       </div>
 
-      <!-- Sound 5 -->
+      <!-- Sound 5: Bell -->
       <div class="sound-card">
         <div class="sound-number">5</div>
         <div class="sound-info">
-          <div class="sound-title">부드러운 비브라폰 듀얼 (Soft Vibraphone)</div>
-          <div class="sound-desc">은은한 바이브레이션과 잔향이 돋보이는 차분하고 편안한 이중 화음</div>
-          <span class="sound-duration">1.6초</span>
+          <div class="sound-title-row">
+            <span class="sound-title">종소리 (Bell)</span>
+            <span class="sound-id-badge">bell</span>
+          </div>
+          <div class="sound-desc">중저음역(528–1584 Hz) 가청도를 높인 차분하고 깊은 청동 싱잉벨 2단 울림</div>
+          <div class="sound-meta">
+            <span class="sound-chip">1.80초</span>
+            <span class="sound-chip">528–1584 Hz</span>
+          </div>
         </div>
-        <button class="play-btn" onclick="playSound('./sound5_soft_vibraphone.wav', this)">▶</button>
+        <button type="button" class="play-btn" aria-label="종소리 미리듣기" onclick="playSound('./sound5_bell.wav', this)"></button>
       </div>
     </div>
 
     <div class="footer-note">
-      💡 <strong>충돌 방지 오프셋 적용 안내</strong>: 모든 알람은 정시 00초 대신 <strong>+5초(예: 08:00:05)</strong>에 정밀 발생하도록 설정되었습니다.
+      모든 음원은 <strong>44.1 kHz · 16-bit Mono PCM · Peak 0.850</strong> 표준 규격 및 무클릭 제로크로싱 페이드아웃 처리가 적용되었습니다.
     </div>
   </div>
 
   <script>
+    const PLAY_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>';
+    const STOP_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+
+    document.querySelectorAll('.play-btn').forEach((btn) => {
+      btn.innerHTML = PLAY_SVG;
+    });
+
     let currentAudio = null;
     let currentBtn = null;
 
+    function resetBtn(btn) {
+      if (!btn) return;
+      btn.innerHTML = PLAY_SVG;
+      btn.classList.remove('playing');
+    }
+
     function playSound(src, btn) {
+      const togglingSame = currentBtn === btn && currentAudio && !currentAudio.paused;
       if (currentAudio) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
-        if (currentBtn) {
-          currentBtn.textContent = '▶';
-          currentBtn.classList.remove('playing');
-        }
-      }
-
-      if (currentBtn === btn && currentAudio && !currentAudio.paused) {
+        resetBtn(currentBtn);
         currentAudio = null;
         currentBtn = null;
-        return;
       }
+      if (togglingSame) return;
 
       const audio = new Audio(src);
       currentAudio = audio;
       currentBtn = btn;
-      btn.textContent = '■';
+      btn.innerHTML = STOP_SVG;
       btn.classList.add('playing');
 
-      audio.play().catch(e => console.error("Playback error:", e));
+      audio.play().catch((e) => {
+        console.error('Playback error:', e);
+        resetBtn(btn);
+      });
 
       audio.onended = () => {
-        btn.textContent = '▶';
-        btn.classList.remove('playing');
+        resetBtn(btn);
         currentAudio = null;
         currentBtn = null;
       };
