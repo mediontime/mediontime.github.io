@@ -291,7 +291,7 @@
         <li><strong>Google 계정 기본 프로필 정보 (이메일 주소, 이름, 프로필 사진):</strong> 사용자의 본인 식별 및 서비스 화면 내 프로필 표시에만 사용됩니다.</li>
         <li><strong>Google Drive 비공개 앱 데이터 폴더 (<code>drive.appdata</code> 권한):</strong> 사용자가 직접 등록한 약품명, 복약 시간표, 복약 체크 기록 파일(JSON)을 사용자 본인의 Google Drive 비공개 공간에 생성, 읽기, 업데이트하는 용도로만 사용됩니다.</li>
         <li><strong>가족대표 관리 기능 이용 시 (선택):</strong> 연결 관계 메타데이터(구성원·가족대표 Google 이메일, 표시 이름, 연결 상태, 동기화 시각), 기기에서 256-bit 무작위 키로 종단간 암호화(AES-256-GCM)된 임시 동기화 패킷(상대 기기 저장 완료 즉시 서버에서 파기), 모바일 앱 원격 푸시 알림 발송용 기기 토큰(FCM 토큰).</li>
-        <li><strong>유료 구독·인앱 결제 이용 시 (선택):</strong> Apple App Store / Google Play 및 RevenueCat을 통한 구독·구매 권한 상태 확인 정보(카드 번호 등 결제 수단 정보는 각 앱 스토어가 직접 처리하며 당사는 수집하지 않습니다).</li>
+        <li><strong>유료 구독·인앱 결제 이용 시 (선택):</strong> Apple App Store / Google Play 및 RevenueCat을 통한 구독·구매 권한 상태 확인 정보(RevenueCat에는 익명 앱 사용자 식별자 <code>appUserID</code>와 스토어 영수증·권한 상태만 전달되며, 이메일·약품명·복약 기록 및 결제 수단 정보는 절대 수집·전송하지 않습니다).</li>
         <li><strong>광고·홍보성 이메일 수신 동의 기록(해당 기능 제공 및 이용자 별도 동의 시):</strong> 수신 동의 여부 및 동의/철회 시각.</li>
       </ul>
 
@@ -323,7 +323,7 @@
       <ul>
         <li><strong>Google (OAuth 2.0 / Google Drive API, 미국 등):</strong> 계정 인증 및 이용자 개인 <code>appDataFolder</code> 데이터 저장·동기화</li>
         <li><strong>Google Firebase (Cloud Firestore · Cloud Functions · FCM, 대한민국 서울 리전 <code>asia-northeast3</code> 등):</strong> 가족대표 관리 기능 이용 시 종단간 암호화(E2EE) 임시 동기화 릴레이(전달 즉시 파기) 및 푸시 알림 발송용 기기 토큰 관리</li>
-        <li><strong>RevenueCat, Inc. (미국 등):</strong> 인앱 결제(Apple App Store / Google Play) 영수증 검증 및 Pro 구독 권한 관리</li>
+        <li><strong>RevenueCat, Inc. (미국 등):</strong> 인앱 결제(Apple App Store / Google Play) 영수증 검증 및 Pro 구독 권한 관리(익명 <code>appUserID</code> 및 스토어 영수증 상태만 처리, 이메일·건강/복약 데이터 미전송)</li>
         <li><strong>GitHub (GitHub Pages, 미국 등):</strong> 정적 웹 프론트엔드 호스팅</li>
       </ul>
       <p>국외 이전이 수반되는 인프라(Google, RevenueCat, GitHub)는 각 사업자의 표준계약조항(SCCs) 및 국제 보안 인증 기준에 따라 보호됩니다.</p>
@@ -382,7 +382,7 @@
         <li><strong>Google Profile Information (Email, Name, Profile Picture):</strong> Used solely to identify your account and display your profile inside the application.</li>
         <li><strong>Google Drive App Data Folder (<code>https://www.googleapis.com/auth/drive.appdata</code>):</strong> Used exclusively to create, read, and update your personal medication schedules and intake logs stored inside your private Google Drive application folder.</li>
         <li><strong>Optional Family Manager Sync Data:</strong> Connection metadata (member and manager Google emails, display names, connection status, sync timestamps), end-to-end encrypted (AES-256-GCM with a random 256-bit key) temporary relay payloads that are purged immediately after delivery, and mobile push notification tokens (FCM tokens).</li>
-        <li><strong>Optional In-App Purchase Entitlements:</strong> Subscription/purchase entitlement status verified via Apple App Store, Google Play, and RevenueCat (we never collect or store payment card details).</li>
+        <li><strong>Optional In-App Purchase Entitlements:</strong> Subscription/purchase entitlement status verified via Apple App Store, Google Play, and RevenueCat (only an opaque <code>appUserID</code> and store receipt/entitlement status are processed by RevenueCat; we never send emails, medication names, or intake logs to RevenueCat, and we never collect or store payment card details).</li>
         <li><strong>Promotional Email Consent Records (where applicable and separately opted in):</strong> Opt-in status and consent/withdrawal timestamps.</li>
       </ul>
 
@@ -414,7 +414,7 @@
       <ul>
         <li><strong>Google (OAuth 2.0 / Google Drive API, US etc.):</strong> Authentication and storing data in your private <code>appDataFolder</code>.</li>
         <li><strong>Google Firebase (Cloud Firestore · Cloud Functions · FCM, Seoul region <code>asia-northeast3</code> &amp; global push infrastructure):</strong> End-to-end encrypted (E2EE) temporary sync relay (purged upon delivery) and push notification tokens for Family Manager users.</li>
-        <li><strong>RevenueCat, Inc. (US etc.):</strong> In-app purchase receipt verification and Pro entitlement management.</li>
+        <li><strong>RevenueCat, Inc. (US etc.):</strong> In-app purchase receipt verification and Pro entitlement management (processes only an opaque <code>appUserID</code> and store receipt/entitlement status; zero email or health/medication data transmitted).</li>
         <li><strong>GitHub (GitHub Pages, US etc.):</strong> Static frontend web hosting.</li>
       </ul>
       <p>International data transfers to these infrastructure providers are safeguarded under Standard Contractual Clauses (SCCs) and applicable international privacy frameworks.</p>
